@@ -1,0 +1,38 @@
+"""
+URL configuration for blog project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/4.2/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path
+from article.views import Articlecreate,liste_articles,modifier,table,deleteArticle,detail_article
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('list', liste_articles, name='liste_articles'),
+    path('articles<int:article_id>', detail_article, name='detail_article'),
+    path('create',Articlecreate, name='create'),
+    path('update/<int:my_id>',modifier, name='update'),
+    path('table', table, name='table'),
+    path('delete/<int:my_id>', deleteArticle, name='delete')
+
+
+
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL,
+    document_root=settings.MEDIA_ROOT)

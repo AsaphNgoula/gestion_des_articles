@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="text-center mb-0">Détails de l'Article</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Informations de l'article</h4>
+                    <p><strong>ID :</strong> {{ article.id }}</p>
+                    <p><strong>Nom :</strong> {{ article.name }}</p>
+                    <p><strong>Description :</strong> {{ article.description }}</p>
+                    <p><strong>Prix :</strong> {{ article.price }}</p>
+                    <!-- Ajoutez d'autres champs selon votre modèle -->
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="{% url 'liste_articles' %}" class="btn btn-secondary">
+                    ← Retour à la liste
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

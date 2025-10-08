@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<h1 style="color:green;"> {{message}} </h1>
+<center>
+    <form action="" method="post">
+        {{form.as_p}}
+        {% csrf_token %}
+        <button type="submit">Save</button>
+    </form>
+</center>   
+{% endblock  %}

@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-gradient bg-primary text-white py-3">
+            <h2 class="h4 mb-0 text-center fw-bold">GESTION DES ARTICLES</h2>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-success">
+                        <tr>
+                            <th scope="col" class="ps-4 py-3">ID</th>
+                            <th scope="col" class="py-3">NOM DE L'ARTICLE</th>
+                            <th scope="col" class="text-center py-3">VOIR</th>
+                            <th scope="col" class="text-center py-3">MODIFIER</th>
+                            <th scope="col" class="text-center py-3">SUPPRIMER</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for article in obj %}
+                        <tr class="border-bottom">
+                            <td class="ps-4 fw-bold text-primary">{{ article.id }}</td>
+                            <td class="fw-semibold">{{ article.name }}</td>
+                            <td class="text-center">
+                                <a href="{% url 'detail_article' article.id %}" class="btn btn-primary btn-sm px-3">
+                                    Voir
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="update/{{article.id}}" class="btn btn-warning btn-sm px-3">
+                                    Modifier
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="delete/{{ article.id }}" class="btn btn-danger btn-sm px-3"
+                                   onclick="return confirm('Confirmer la suppression ?')">
+                                    Supprimer
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="text-right mt-4">
+        <a href="{% url 'create' %}" class="btn btn-primary btn-lg">
+            ➕ Add
+        </a>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 12px;
+        border: none;
+    }
+    
+    .card-header {
+        border-radius: 12px 12px 0 0 !important;
+    }
+    
+    .table th {
+        background-color: #f8f9fa;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #dee2e6;
+    }
+    
+    .table td {
+        padding: 1rem 0.75rem;
+    }
+    
+    .btn {
+        border-radius: 8px;
+        font-weight: 600;
+        min-width: 90px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        transition: background-color 0.3s ease;
+    }
+    
+    .bg-gradient {
+        background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
+    }
+</style>
+{% endblock %}
