@@ -1,22 +1,39 @@
 # Python-generated files
 __pycache__/
-*.py[oc]
+.py[oc]
 build/
 dist/
 wheels/
-*.egg-info
+.egg-info
 
 # Virtual environments
 .venv
 
 # Fichiers Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+.pyc
+.pyo
+.pyd
 
 # Fichiers sensibles
 .sqlite3
 .db.sqlite3
 .log
 .env
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+.env
+
+# Tailwind output
+static/src/output.css
+
+# OS files
+.DS_Store
+Thumbs.db
+</script>rmation on this file, see
