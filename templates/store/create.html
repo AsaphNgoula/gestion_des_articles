@@ -1,13 +1,372 @@
 {% extends 'base.html' %}
-
+{% load static %}
 
 {% block content %}
-<h1 class="color:blue;">{{message}}</h1>
-<center>
-    <form action="{% url 'create' %}" method="post">
-        {{form.as_p}}
-        {% csrf_token %}
-        <button type="submit">Create</button>
-    </form>
-</center>   
-{% endblock  %}
+<div class="technical-container">
+    <div class="form-architecture">
+        <!-- En-tête technique -->
+        <div class="form-meta">
+            <div class="model-info">
+                <code class="model-name">Nouvel Article</code>
+                <span class="model-fields">4 champs</span>
+            </div>
+            <div class="form-stats">
+                <div class="stat">
+                    <span class="stat-value">4</span>
+                    <span class="stat-label">Champs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">2</span>
+                    <span class="stat-label">Requis</span>
+                </div>
+            </div>
+        </div>
+
+        <form action="{% url 'create' %}" method="post" enctype="multipart/form-data" class="technical-form">
+            {% csrf_token %}
+            
+            <!-- Field: Name -->
+            <div class="field-container">
+                <div class="field-header">
+                    <label for="id_name" class="field-label">
+                        <span class="field-name">Nom</span>
+                    </label>
+                    <div class="field-meta">
+                        <span class="field-constraints">
+                            <span class="constraint required">requis</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="field-input">
+                    {{ form.name }}
+                </div>
+            </div>
+
+            <!-- Field: Description -->
+            <div class="field-container">
+                <div class="field-header">
+                    <label for="id_description" class="field-label">
+                        <span class="field-name">Description</span>
+                    </label>
+                    <div class="field-meta">
+                        <span class="field-constraints">
+                            <span class="constraint optional">optionnel</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="field-input">
+                    {{ form.description }}
+                </div>
+            </div>
+
+            <!-- Field: Price -->
+            <div class="field-container">
+                <div class="field-header">
+                    <label for="id_price" class="field-label">
+                        <span class="field-name">Prix</span>
+                    </label>
+                    <div class="field-meta">
+                        <span class="field-constraints">
+                            <span class="constraint required">requis</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="field-input">
+                    {{ form.price }}
+                </div>
+            </div>
+
+            <!-- Field: Image -->
+            <div class="field-container">
+                <div class="field-header">
+                    <label for="id_image" class="field-label">
+                        <span class="field-name">Image</span>
+                    </label>
+                    <div class="field-meta">
+                        <span class="field-constraints">
+                            <span class="constraint optional">optionnel</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="field-input">
+                    {{ form.image }}
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <div class="action-group">
+                    <button type="submit" class="btn btn-execute">
+                        Créer
+                    </button>
+                    <a href="{% url 'liste_articles' %}" class="btn btn-cancel">
+                        Annuler
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+/* Design System Technique */
+.technical-container {
+    min-height: 100vh;
+    background: #0d1117;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #c9d1d9;
+}
+
+.form-architecture {
+    width: 100%;
+    max-width: 500px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Meta Information */
+.form-meta {
+    padding: 1.5rem;
+    border-bottom: 1px solid #30363d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1c2128;
+    border-radius: 8px 8px 0 0;
+}
+
+.model-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.model-name {
+    color: #58a6ff;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.model-fields {
+    background: #238636;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.form-stats {
+    display: flex;
+    gap: 1rem;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    color: #58a6ff;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.stat-label {
+    display: block;
+    color: #8b949e;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Field Containers */
+.technical-form {
+    padding: 0;
+}
+
+.field-container {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #21262d;
+    transition: background-color 0.15s ease;
+}
+
+.field-container:hover {
+    background: #1c2128;
+}
+
+.field-container:last-child {
+    border-bottom: none;
+}
+
+/* Field Header */
+.field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 0.75rem;
+}
+
+.field-label {
+    flex: 1;
+}
+
+.field-name {
+    display: block;
+    color: #c9d1d9;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.field-meta {
+    text-align: right;
+}
+
+.field-constraints {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.constraint {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.constraint.required {
+    background: #da3633;
+    color: white;
+}
+
+.constraint.optional {
+    background: #3fb950;
+    color: white;
+}
+
+/* Field Inputs */
+.field-input input,
+.field-input textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    color: #c9d1d9;
+    font-size: 0.875rem;
+    transition: all 0.15s ease;
+}
+
+.field-input input:focus,
+.field-input textarea:focus {
+    outline: none;
+    border-color: #58a6ff;
+    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+}
+
+.field-input textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* File Input Specific */
+.field-input input[type="file"] {
+    background: transparent;
+    border: 1px dashed #30363d;
+    padding: 0.75rem;
+}
+
+.field-input input[type="file"]:focus {
+    border-style: solid;
+}
+
+/* Form Actions */
+.form-actions {
+    padding: 1.5rem;
+    background: #1c2128;
+    border-top: 1px solid #30363d;
+    display: flex;
+    justify-content: flex-end;
+    border-radius: 0 0 8px 8px;
+}
+
+.action-group {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: 1px solid;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+}
+
+.btn-execute {
+    background: #238636;
+    border-color: #2ea043;
+    color: white;
+}
+
+.btn-execute:hover {
+    background: #2ea043;
+}
+
+.btn-cancel {
+    background: transparent;
+    border-color: #30363d;
+    color: #c9d1d9;
+}
+
+.btn-cancel:hover {
+    background: #30363d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .technical-container {
+        padding: 0.5rem;
+    }
+    
+    .form-meta,
+    .field-container,
+    .form-actions {
+        padding: 1rem;
+    }
+    
+    .field-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .field-constraints {
+        justify-content: flex-start;
+    }
+    
+    .form-actions {
+        justify-content: stretch;
+    }
+    
+    .action-group {
+        width: 100%;
+    }
+    
+    .btn {
+        flex: 1;
+        text-align: center;
+    }
+}
+</style>
+{% endblock %}

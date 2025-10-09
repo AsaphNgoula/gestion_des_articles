@@ -1,5 +1,19 @@
 from django import forms
 from .models import Article
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import User
+
+class UserForm(UserCreationForm):
+    class Meta:
+        model = User
+        fields = [
+            'username',
+            'email',
+            'last_name',
+            'first_name',
+            'password1',
+            'password2'
+        ]
 
 
 class ArticleForm(forms.ModelForm):
@@ -19,4 +33,4 @@ class ArticleForm(forms.ModelForm):
     class Meta:
         model = Article
         fields =('name','description','image', 'price')
-    
+

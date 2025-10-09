@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from article.views import Articlecreate,liste_articles,modifier,table,deleteArticle,detail_article
+from article.views import Articlecreate,liste_articles,modifier,table,deleteArticle,detail_article,connexion,deconnected,register
 from django.conf import settings
 from django.conf.urls.static import static
 
@@ -27,10 +27,10 @@ urlpatterns = [
     path('create',Articlecreate, name='create'),
     path('update/<int:my_id>',modifier, name='update'),
     path('table', table, name='table'),
-    path('delete/<int:my_id>', deleteArticle, name='delete')
-
-
-
+    path('delete/<int:my_id>', deleteArticle, name='delete'),
+    path('register', register, name='register'),
+    path('accounts/login', connexion, name='login'),
+    path('logout', deconnected, name='logout'),
 ]
 
 if settings.DEBUG:

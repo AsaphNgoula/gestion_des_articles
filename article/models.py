@@ -15,5 +15,3 @@ class Article(models.Model):
     def __str__(self):
         return self.name
     
-    def get_absolute_url(self):
-        return reverse("update", kwargs={"my_id": self.pk})
