@@ -1,10 +1,10 @@
 from django.shortcuts import render, get_object_or_404,redirect
 from .models import Article
-from .form import ArticleForm, UserForm
-from django.http import Http404
+from .form import ArticleForm, UserForm  
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+
 
 
 
@@ -20,7 +20,7 @@ def liste_articles(request,*args, **kwargs):
 #creation d'un article
 @login_required
 def Articlecreate(request):
-    form = ArticleForm(request.POST or None)
+    form = ArticleForm(request.POST or None, request.FILES or None)
     if form.is_valid():
         form.save()
         form = ArticleForm()
@@ -54,6 +54,7 @@ def deleteArticle(request, my_id):
 
     return render(request, "store/delete.html", {'name':name})
 
+@login_required
 def detail_article(request, article_id):
     article = get_object_or_404(Article, id=article_id)
     context = {

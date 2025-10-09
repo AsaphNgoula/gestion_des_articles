@@ -1,7 +1,3 @@
-{% extends 'base.html' %}
-{% load static %}
-
-{% block content %}
 <!-- Hero Section -->
 <section class="hero-section">
     <div class="hero-overlay"></div>
@@ -9,8 +5,6 @@
         <h1 class="hero-title">Boutique Exclusive</h1>
         <p class="hero-subtitle">Découvrez notre collection d'articles exceptionnels</p>
         <div class="hero-actions">
-            <a href="{% url 'login' %}" class="btn-hero btn-hero-primary">Se Connecter</a>
-            <a href="{% url 'register' %}" class="btn-hero btn-hero-secondary">S'inscrire</a>
             <a href="{% url 'create' %}" class="btn-hero btn-hero-accent">➕ Ajouter un Article</a>
         </div>
     </div>
@@ -19,20 +13,6 @@
         <div class="scroll-arrow"></div>
     </div>
 </section>
-
-<!-- Navigation Sticky -->
-<nav class="sticky-nav" id="stickyNav">
-    <div class="nav-container">
-        <div class="nav-brand">
-            <span>Boutique</span>
-        </div>
-        <div class="nav-actions">
-            <a href="{% url 'login' %}" class="nav-btn">Connexion</a>
-            <a href="{% url 'register' %}" class="nav-btn">Inscription</a>
-            <a href="{% url 'create' %}" class="nav-btn nav-btn-primary">➕ Ajouter</a>
-        </div>
-    </div>
-</nav>
 
 <!-- Products Grid -->
 <section class="products-section" id="products">
@@ -294,19 +274,6 @@ body {
     transform: rotate(45deg);
 }
 
-/* Sticky Navigation */
-.sticky-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    background: rgba(30, 41, 59, 0.95);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-    z-index: 1000;
-    transform: translateY(-100%);
-    transition: transform 0.3s ease;
-}
 
 .sticky-nav.visible {
     transform: translateY(0);
@@ -951,4 +918,3 @@ AOS.init({
     offset: 100
 });
 </script>
-{% endblock %}

@@ -1,13 +1,323 @@
 {% extends 'base.html' %}
-
+{% load static %}
 
 {% block content %}
-<h1 style="color:green;"> {{message}} </h1>
-<center>
-    <form action="" method="post">
-        {{form.as_p}}
-        {% csrf_token %}
-        <button type="submit">Save</button>
-    </form>
-</center>   
-{% endblock  %}
+<div class="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-lg border border-gray-200">
+        <!-- Header e-commerce style -->
+        <div class="px-8 py-6 border-b border-gray-100">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Enregistrement</h1>
+                        <p class="text-gray-600 text-sm">Modification d'article</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message de confirmation -->
+        {% if message %}
+        <div class="mx-8 mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <div class="flex items-center space-x-2">
+                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="text-green-800 font-medium">{{ message }}</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Formulaire -->
+        <form action="" method="post" class="p-8">
+            {% csrf_token %}
+            
+            <div class="space-y-6">
+                <!-- Champs du formulaire Django -->
+                <div class="space-y-4">
+                    {% for field in form %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                            <span class="text-red-500">*</span>
+                            {% endif %}
+                        </label>
+                        <div class="relative">
+                            {{ field }}
+                        </div>
+                        {% if field.help_text %}
+                        <p class="mt-1 text-sm text-gray-500">{{ field.help_text }}</p>
+                        {% endif %}
+                        {% if field.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ field.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Bouton de sauvegarde -->
+                <button 
+                    type="submit" 
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 flex items-center justify-center space-x-2"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span>Sauvegarder les modifications</span>
+                </button>
+
+                <!-- Liens d'action supplémentaires -->
+                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                    <a href="{% url 'liste_articles' %}" class="text-sm text-gray-600 hover:text-gray-900 font-medium flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                        <span>Retour à la liste</span>
+                    </a>
+                    
+                    <button 
+                        type="reset" 
+                        class="text-sm text-gray-600 hover:text-gray-900 font-medium flex items-center space-x-1"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>Réinitialiser</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Footer avec informations -->
+        <div class="px-8 py-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 text-sm text-gray-600 mb-2">
+                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span>Modifications sécurisées</span>
+                </div>
+                <p class="text-xs text-gray-500">
+                    Toutes les modifications sont enregistrées de manière sécurisée
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const resetBtn = form.querySelector('button[type="reset"]');
+    
+    // Appliquer les styles Tailwind aux champs Django
+    const formFields = form.querySelectorAll('input, textarea, select');
+    formFields.forEach(field => {
+        field.classList.add(
+            'w-full',
+            'px-4',
+            'py-3',
+            'border',
+            'border-gray-300',
+            'rounded-lg',
+            'focus:outline-none',
+            'focus:ring-2',
+            'focus:ring-green-500',
+            'focus:border-green-500',
+            'transition-colors',
+            'placeholder-gray-400'
+        );
+        
+        // Styles spécifiques pour les textarea
+        if (field.tagName.toLowerCase() === 'textarea') {
+            field.classList.add('resize-vertical', 'min-h-[100px]');
+        }
+        
+        // Styles spécifiques pour les select
+        if (field.tagName.toLowerCase() === 'select') {
+            field.classList.add('appearance-none', 'bg-white');
+        }
+    });
+
+    form.addEventListener('submit', function(e) {
+        // Animation de chargement
+        submitBtn.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Sauvegarde en cours...
+        `;
+        submitBtn.disabled = true;
+    });
+
+    // Animation d'entrée des champs
+    formFields.forEach((field, index) => {
+        field.style.opacity = '0';
+        field.style.transform = 'translateY(10px)';
+        
+        setTimeout(() => {
+            field.style.transition = 'all 0.5s ease';
+            field.style.opacity = '1';
+            field.style.transform = 'translateY(0)';
+        }, index * 100 + 200);
+    });
+
+    // Validation en temps réel
+    formFields.forEach(field => {
+        field.addEventListener('blur', function() {
+            if (this.value.trim() === '' && this.hasAttribute('required')) {
+                this.classList.add('border-red-300');
+                this.classList.remove('border-green-300');
+            } else if (this.value.trim() !== '') {
+                this.classList.remove('border-red-300');
+                this.classList.add('border-green-300');
+            }
+        });
+
+        field.addEventListener('focus', function() {
+            this.classList.remove('border-red-300', 'border-green-300');
+        });
+    });
+
+    // Effet de survol amélioré pour les boutons
+    const buttons = form.querySelectorAll('button, a');
+    buttons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+            if (!this.disabled) {
+                this.style.transform = 'translateY(-1px)';
+            }
+        });
+        
+        button.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Confirmation de réinitialisation
+    resetBtn.addEventListener('click', function(e) {
+        if (!confirm('Êtes-vous sûr de vouloir réinitialiser tous les champs ?')) {
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<style>
+/* Styles complémentaires pour une expérience premium */
+body {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Animation d'entrée de la carte */
+.w-full.max-w-lg {
+    animation: cardSlideUp 0.6s ease-out;
+}
+
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Effets de focus améliorés */
+input:focus, textarea:focus, select:focus {
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    border-color: #10b981;
+}
+
+/* Transition douce pour tous les éléments interactifs */
+button, input, textarea, select, a {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Effet de pulsation pour le bouton de sauvegarde */
+button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+}
+
+/* Style pour les erreurs de validation */
+.border-red-300 {
+    border-color: #fca5a5;
+}
+
+.border-green-300 {
+    border-color: #86efac;
+}
+
+/* Responsive design amélioré */
+@media (max-width: 640px) {
+    .p-8 {
+        padding: 1.5rem;
+    }
+    
+    .px-8 {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+/* Micro-interactions pour les boutons */
+button:active {
+    transform: scale(0.98);
+}
+
+/* Effet de brillance sur le header */
+.w-10.h-10.bg-green-600 {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+/* Amélioration de la lisibilité */
+.text-gray-900 {
+    color: #1f2937;
+}
+
+.text-gray-600 {
+    color: #4b5563;
+}
+
+.text-gray-500 {
+    color: #6b7280;
+}
+
+/* Style pour les champs file */
+input[type="file"] {
+    padding: 0.75rem;
+}
+
+input[type="file"]::file-selector-button {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    margin-right: 1rem;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #e5e7eb;
+}
+</style>
+
+<!-- Inclure les polices Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}

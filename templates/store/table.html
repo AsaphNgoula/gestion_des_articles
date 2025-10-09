@@ -29,12 +29,12 @@
                                 </a>
                             </td>
                             <td class="text-center">
-                                <a href="update/{{article.id}}" class="btn btn-warning btn-sm px-3">
+                                <a href="{% url 'update' article.id %}" class="btn btn-warning btn-sm px-3">
                                     Modifier
                                 </a>
                             </td>
                             <td class="text-center">
-                                <a href="delete/{{ article.id }}" class="btn btn-danger btn-sm px-3"
+                                <a href="{% url 'delete' article.id %}" class="btn btn-danger btn-sm px-3"
                                    onclick="return confirm('Confirmer la suppression ?')">
                                     Supprimer
                                 </a>

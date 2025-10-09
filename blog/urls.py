@@ -22,12 +22,12 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('list', liste_articles, name='liste_articles'),
-    path('articles<int:article_id>', detail_article, name='detail_article'),
-    path('create',Articlecreate, name='create'),
-    path('update/<int:my_id>',modifier, name='update'),
-    path('table', table, name='table'),
-    path('delete/<int:my_id>', deleteArticle, name='delete'),
+    path('list/', liste_articles, name='liste_articles'),
+    path('articles/<int:article_id>/', detail_article, name='detail_article'),
+    path('create/', Articlecreate, name='create'),
+    path('update/<int:my_id>/', modifier, name='update'),
+    path('table/', table, name='table'),
+    path('delete/<int:my_id>/', deleteArticle, name='delete'),
     path('register', register, name='register'),
     path('accounts/login', connexion, name='login'),
     path('logout', deconnected, name='logout'),
