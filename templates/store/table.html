@@ -20,20 +20,20 @@
                     </thead>
                     <tbody>
                         {% for article in obj %}
-                        <tr class="border-bottom border-gray-600">
-                            <td class="ps-4 fw-bold text-primary">{{ article.id }}</td>
-                            <td class="fw-semibold">{{ article.name }}</td>
-                            <td class="text-center text-white">
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 fw-bold text-primary border-bottom">{{ article.id }}</td>
+                            <td class="fw-semibold border-bottom">{{ article.name }}</td>
+                            <td class="text-center text-white border-bottom">
                                 <a href="{% url 'detail_article' article.id %}" class="btn btn-success btn-lg px-5 py-3">
                                     Voir
                                 </a>
                             </td>
-                            <td class="text-center text-white">
+                            <td class="text-center text-white border-bottom">
                                 <a href="{% url 'update' article.id %}" class="btn btn-primary btn-lg px-4 py-3">
                                     Modifier
                                 </a>
                             </td>
-                            <td class="text-center text-white">
+                            <td class="text-center text-white border-bottom">
                                 <a href="{% url 'delete' article.id %}" class="btn btn-danger btn-lg px-6 py-3">
                                     Supprimer
                                 </a>
@@ -70,6 +70,8 @@
     .table {
         width: 100% !important;
         table-layout: auto;
+        border-collapse: separate;
+        border-spacing: 0;
     }
     
     .table th {
@@ -85,6 +87,20 @@
     .table td {
         padding: 1rem 0.75rem;
         vertical-align: middle;
+        border-bottom: 1px solid #e9ecef !important;
+    }
+    
+    /* Bordures personnalisées pour chaque ligne */
+    .table tbody tr {
+        border-bottom: 2px solid #dee2e6 !important;
+    }
+    
+    .table tbody tr:last-child {
+        border-bottom: none !important;
+    }
+    
+    .table tbody tr:last-child td {
+        border-bottom: none !important;
     }
     
     /* Classes pour contrôler la largeur des colonnes */

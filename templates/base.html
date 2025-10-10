@@ -10,8 +10,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="{% static 'src/output.css' %}" />
   </head>
-  <body>
-    <nav class="bg-yellow-400 shadow-lg border-b border-gray-200">
+  <body class="pt-16"> <!-- Ajout de padding-top pour compenser la navbar fixe -->
+    <!-- Navbar fixe avec sticky -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-yellow-400 shadow-lg border-b border-gray-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
           <!-- Logo et navigation principale -->
@@ -19,8 +20,8 @@
             <!-- Logo -->
             <div class="flex-shrink-0">
               <img
-                src="https://companieslogo.com/img/orig/MTN.JO-d1d53d13.png?t=1720244493"
-                alt="VotreLogo"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRinBXC8zH59mJCAg7LYItnzHiIB_2rWVH7UA&s"
+                alt=""
                 class="h-8"
               />
             </div>
@@ -49,7 +50,7 @@
               >
               <a
                 href="#"
-                class="text-gray-700 hover:text-blue-60Articles0 px-3 py-2 text-sm font-medium transition-colors duration-200"
+                class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors duration-200"
                 >Contact</a
               >
             </div>
@@ -89,7 +90,7 @@
             <div class="flex items-center space-x-3">
               <a
                 href="{% url 'login' %}"
-                class="text-gray-700 border-2 border-blue-600 hover:bg-blue-700 rounded-[5px]  text-white px-3 py-2 text-sm font-medium transition-colors duration-200"
+                class="text-gray-700 border-2 border-blue-600 hover:bg-blue-700 rounded-[5px] text-white px-3 py-2 text-sm font-medium transition-colors duration-200"
                 >Connexion</a
               >
               <a
@@ -101,8 +102,7 @@
                 href="{% url 'logout' %}"
                 class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 flex items-center space-x-1"
               >
-                
-                <span>logout</span>
+                <span>Déconnexion</span>
               </a>
             </div>
 
@@ -110,7 +110,7 @@
             <div class="md:hidden">
               <button
                 type="button"
-                class="text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600"
+                class="text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600 mobile-menu-button"
               >
                 <svg
                   class="h-6 w-6"
@@ -137,17 +137,17 @@
       </div>
 
       <!-- Mobile menu -->
-      <div class="md:hidden hidden">
-        <div class="px-2 pt-2 pb-3 space-y-1">
+      <div class="md:hidden mobile-menu hidden bg-white shadow-lg">
+        <div class="px-2 pt-2 pb-3 space-y-1 border-t border-gray-200">
           <a
-            href="#"
+            href="{% url 'liste_articles' %}"
             class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium"
             >Accueil</a
           >
           <a
-            href="#"
+            href="{% url 'table' %}"
             class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium"
-            >Produits</a
+            >Articles</a
           >
           <a
             href="#"
@@ -197,21 +197,57 @@
           opacity: 1;
         }
       }
+
+      /* Animation pour le menu mobile */
+      .mobile-menu {
+        transition: all 0.3s ease-in-out;
+      }
     </style>
 
     <script>
       // Mobile menu functionality
       document.addEventListener("DOMContentLoaded", function () {
-        const mobileMenuButton = document.querySelector(".md:hidden button");
-        const mobileMenu = document.querySelector(".md-hidden");
+        const mobileMenuButton = document.querySelector(".mobile-menu-button");
+        const mobileMenu = document.querySelector(".mobile-menu");
 
         mobileMenuButton.addEventListener("click", function () {
           mobileMenu.classList.toggle("hidden");
+          
+          // Animation supplémentaire
+          if (!mobileMenu.classList.contains("hidden")) {
+            mobileMenu.style.transform = "translateY(0)";
+            mobileMenu.style.opacity = "1";
+          } else {
+            mobileMenu.style.transform = "translateY(-10px)";
+            mobileMenu.style.opacity = "0";
+          }
         });
+
+        // Fermer le menu mobile si on clique ailleurs
+        document.addEventListener("click", function (event) {
+          if (!event.target.closest(".mobile-menu-button") && !event.target.closest(".mobile-menu")) {
+            mobileMenu.classList.add("hidden");
+            mobileMenu.style.transform = "translateY(-10px)";
+            mobileMenu.style.opacity = "0";
+          }
+        });
+      });
+
+      // Effet d'ombre au scroll pour plus de profondeur
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector("nav");
+        if (window.scrollY > 10) {
+          nav.classList.add("shadow-xl");
+          nav.classList.remove("shadow-lg");
+        } else {
+          nav.classList.remove("shadow-xl");
+          nav.classList.add("shadow-lg");
+        }
       });
     </script>
 
-    <section>{%block content%} {%endblock%}</section>
+    <section class="min-h-screen">{%block content%} {%endblock%}</section>
+    
     <script
       src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
       integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
